@@ -225,7 +225,7 @@ class PlainCohpPlotter(CohpPlotter):
 
         # Obtain symmetric mesh for broadening kernel, centered on zero
         kernel_x = np.arange(0, cutoff * sigma + 0.5 * spacing, spacing)
-        kernel_x = np.concatenate([-kernel_x[-1:1:-1], kernel_x])
+        kernel_x = np.concatenate([-kernel_x[-1:0:-1], kernel_x])
 
         kernel = norm.pdf(kernel_x, scale=sigma)
 
