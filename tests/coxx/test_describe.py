@@ -178,14 +178,14 @@ class TestDescribe:
             "The compound CdF2 has 1 symmetry-independent cation(s) with relevant cation-anion interactions: Cd1.",
             (
                 "Cd1 has a cubic (CN=8) coordination environment. It has 8 Cd-F (mean ICOHP: -0.62 eV, "
-                "38.289 percent antibonding interaction below EFermi) bonds."
+                "38.314 percent antibonding interaction below EFermi) bonds."
             ),
         ]
         assert describe_nacl.text == [
             "The compound NaCl has 1 symmetry-independent cation(s) with relevant cation-anion interactions: Na1.",
             (
                 "Na1 has an octahedral (CN=6) coordination environment. It has 6 Na-Cl (mean ICOHP: -0.57 eV,"
-                " 1.754 percent antibonding interaction below EFermi) bonds."
+                " 1.507 percent antibonding interaction below EFermi) bonds."
             ),
         ]
         assert describe_nasbf6.text == [
@@ -195,7 +195,7 @@ class TestDescribe:
             ),
             (
                 "Na1 has an octahedral (CN=6) coordination environment. It has 6 Na-F (mean ICOHP: -0.61 eV, "
-                "1.592 percent antibonding interaction below EFermi) bonds."
+                "1.647 percent antibonding interaction below EFermi) bonds."
             ),
             (
                 "Sb2 has an octahedral (CN=6) coordination environment. It has 6 Sb-F (mean ICOHP: -5.45 eV, "
@@ -209,7 +209,7 @@ class TestDescribe:
             ),
             (
                 "Na1 has an octahedral (CN=6) coordination environment. It has 6 Na-F (mean ICOHP: -0.61 eV, "
-                "0.0 percent antibonding interaction below EFermi) bonds."
+                "91.877 percent antibonding interaction below EFermi) bonds."
             ),
             (
                 "Sb2 has an octahedral (CN=6) coordination environment. It has 6 Sb-F (mean ICOHP: -5.45 eV, "
@@ -234,34 +234,34 @@ class TestDescribe:
             "The compound K3Sb has 2 symmetry-independent cation(s) with relevant cation-anion interactions: K1, K2.",
             (
                 "K1 has an octahedral (CN=6) coordination environment. It has 6 K-Sb (mean ICOHP: -0.14 eV, "
-                "1.163 percent antibonding interaction below EFermi) bonds."
+                "0.992 percent antibonding interaction below EFermi) bonds."
             ),
             (
                 "K2 has a tetrahedral (CN=4) coordination environment. It has 4 K-Sb (mean ICOHP: -0.36 eV, "
-                "4.403 percent antibonding interaction below EFermi) bonds."
+                "4.52 percent antibonding interaction below EFermi) bonds."
             ),
         ]
         assert describe_k3sb_all.text == [
             "The compound K3Sb has 3 symmetry-independent atoms(s) with relevant bonds: K1, K2, Sb4.",
             (
-                "K1 has a 14-fold coordination environment. It has 8 K-K (mean ICOHP: -0.37 eV, 17.219 percent "
-                "antibonding interaction below EFermi), and 6 K-Sb (mean ICOHP: -0.14 eV, 1.163 percent "
+                "K1 has a 14-fold coordination environment. It has 8 K-K (mean ICOHP: -0.37 eV, 17.255 percent "
+                "antibonding interaction below EFermi), and 6 K-Sb (mean ICOHP: -0.14 eV, 0.992 percent "
                 "antibonding interaction below EFermi) bonds."
             ),
             (
-                "K2 has a 14-fold coordination environment. It has 10 K-K (mean ICOHP: -0.22 eV, 17.073 "
-                "percent antibonding interaction below EFermi), and 4 K-Sb (mean ICOHP: -0.36 eV, 4.403 "
+                "K2 has a 14-fold coordination environment. It has 10 K-K (mean ICOHP: -0.22 eV, 17.207 "
+                "percent antibonding interaction below EFermi), and 4 K-Sb (mean ICOHP: -0.36 eV, 4.52 "
                 "percent antibonding interaction below EFermi) bonds."
             ),
             (
-                "Sb4 has a 14-fold coordination environment. It has 14 Sb-K (mean ICOHP: -0.27 eV, 2.771 "
+                "Sb4 has a 14-fold coordination environment. It has 14 Sb-K (mean ICOHP: -0.27 eV, 2.815 "
                 "percent antibonding interaction below EFermi) bonds."
             ),
         ]
         assert describe_csh_all.text == [
             "The compound CsH has 1 symmetry-independent atoms(s) with relevant bonds: Cs1.",
             (
-                "Cs1 has a 18-fold coordination environment. It has 18 Cs-Cs (mean ICOHP: -0.49 eV, 18.741 "
+                "Cs1 has a 18-fold coordination environment. It has 18 Cs-Cs (mean ICOHP: -0.49 eV, 18.714 "
                 "percent antibonding interaction below EFermi) bonds."
             ),
         ]
@@ -269,7 +269,7 @@ class TestDescribe:
             "The compound BaTiO3 has 1 symmetry-independent cation(s) with relevant cation-anion interactions: Ti2.",
             (
                 "Ti2 has an octahedral (CN=6) coordination environment. It has 6 Ti-O (mean ICOHP: -3.54 eV, "
-                "0.985 percent antibonding interaction below EFermi) bonds."
+                "1.024 percent antibonding interaction below EFermi) bonds."
             ),
             (
                 "In the 6 Ti-O bonds, relative to the summed ICOHPs, the maximum bonding contribution is "
@@ -292,7 +292,7 @@ class TestDescribe:
         assert describe_nasbf6_orb.text == [
             "The compound NaSbF6 has 3 symmetry-independent atoms(s) with relevant bonds: Na1, Sb2, F3.",
             (
-                "Na1 has an octahedral (CN=6) coordination environment. It has 6 Na-F (mean ICOHP: -0.61 eV, 1.592 "
+                "Na1 has an octahedral (CN=6) coordination environment. It has 6 Na-F (mean ICOHP: -0.61 eV, 1.647 "
                 "percent antibonding interaction below EFermi) bonds."
             ),
             (
@@ -313,29 +313,29 @@ class TestDescribe:
             (
                 "F3 has a linear (CN=2) coordination environment. It has 1 F-Sb (mean ICOHP: -5.45 eV, 0.0"
                 " percent antibonding "
-                "interaction below EFermi), and 1 F-Na (mean ICOHP: -0.61 eV, 1.587 percent antibonding"
+                "interaction below EFermi), and 1 F-Na (mean ICOHP: -0.61 eV, 1.637 percent antibonding"
                 " interaction below EFermi) bonds."
             ),
             (
                 "In the 1 F-Sb bond, relative to the summed ICOHPs, the maximum bonding contribution is from the"
                 " F(2s)-Sb(5p) orbital, contributing 42.0 percent, whereas no significant antibonding contribution is"
                 " found in this bond. In the 1 F-Na bond, relative to the summed ICOHPs, the maximum bonding "
-                "contribution is from the F(2s)-Na(3s) orbital, contributing 68.0 percent,"
-                " whereas the maximum antibonding contribution is from F(2s)-Na(2p) and F(2p)-Na(2p) orbitals,"
-                " contributing 36.0 and 36.0 percent, respectively."
+                "contribution is from the F(2s)-Na(3s) orbital, contributing 67.0 percent,"
+                " whereas the maximum antibonding contribution is from the F(2s)-Na(2p) orbital,"
+                " contributing 38.0 percent."
             ),
         ]
         assert describe_cdf_comp_range_coop.text == [
             "The compound CdF2 has 1 symmetry-independent cation(s) with relevant cation-anion interactions: Cd1.",
             (
-                "Cd1 has a cubic (CN=8) coordination environment. It has 8 Cd-F (mean ICOOP: 0.01, 40.0 percent "
+                "Cd1 has a cubic (CN=8) coordination environment. It has 8 Cd-F (mean ICOOP: 0.01, 40.131 percent "
                 "antibonding interaction below EFermi) bonds."
             ),
         ]
         assert describe_nacl_comp_range_cobi.text == [
             "The compound NaCl has 1 symmetry-independent cation(s) with relevant cation-anion interactions: Na1.",
             (
-                "Na1 has an octahedral (CN=6) coordination environment. It has 6 Na-Cl (mean ICOBI: 0.08, 0.0 percent "
+                "Na1 has an octahedral (CN=6) coordination environment. It has 6 Na-Cl (mean ICOBI: 0.08, 0.052 percent "
                 "antibonding interaction below EFermi) bonds."
             ),
         ]

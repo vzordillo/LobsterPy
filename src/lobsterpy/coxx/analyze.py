@@ -1100,7 +1100,7 @@ class Analysis(MSONable):
 
             bonding = trapezoid(y, x)
 
-            return np.round(bonding, 2)
+            return bonding
 
         def integrate_negative(y, x):
             """
@@ -1116,7 +1116,7 @@ class Analysis(MSONable):
             x = np.asanyarray(x)
             antibonding = trapezoid(y, x)
 
-            return np.round(antibonding, 2)
+            return antibonding
 
         # will integrate spin.up and spin.down only below efermi
         energies_corrected = cohp.energies - cohp.efermi
