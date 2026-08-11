@@ -844,7 +844,7 @@ class FeaturizeCOXX:
         else:
             p = energies
 
-        return np.trapezoid(p**n * coxx, x=energies) / np.trapezoid(coxx, x=energies)
+        return trapezoid(p**n * coxx, x=energies) / trapezoid(coxx, x=energies)
 
     @staticmethod
     def get_cohp_edge(
