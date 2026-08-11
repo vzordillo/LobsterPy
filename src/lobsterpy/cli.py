@@ -1060,10 +1060,10 @@ def run(args):
             **options,
         )
 
-        bwdf = feat_icoxx.calc_site_bwdf(site_index=args.siteindex) if args.siteindex else feat_icoxx.calc_bwdf()
+        bwdf = feat_icoxx.calc_site_bwdf(site_index=args.siteindex) if args.siteindex is not None else feat_icoxx.calc_bwdf()
 
         # Set label for plot (legend)
-        if args.siteindex:
+        if args.siteindex is not None:
             site = feat_icoxx.structure.sites[args.siteindex]
             label = site.species_string
         else:
