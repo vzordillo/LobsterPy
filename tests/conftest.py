@@ -134,19 +134,6 @@ def analyse_nacl_valences():
 
 
 @pytest.fixture
-def analyse_nacl_madelung():
-    return Analysis.from_files(
-        structure_path=TestDir / "test_data/NaCl/CONTCAR.gz",
-        coxxcar_path=TestDir / "test_data/NaCl/COHPCAR.lobster.gz",
-        icoxxlist_path=TestDir / "test_data/NaCl/ICOHPLIST.lobster.gz",
-        charge_path=TestDir / "test_data/NaCl/CHARGE.lobster.gz",
-        madelung_path=TestDir / "test_data/NaCl/MadelungEnergies.lobster.gz",
-        which_bonds="cation-anion",
-        cutoff_icohp=0.1,
-    )
-
-
-@pytest.fixture
 def analyse_bati03():
     return Analysis.from_files(
         structure_path=TestDir / "test_data/BaTiO3/CONTCAR.gz",
@@ -167,18 +154,6 @@ def analyse_batao2n1():
         charge_path=TestDir / "test_data/BaTaO2N1/CHARGE.lobster.gz",
         which_bonds="cation-anion",
         cutoff_icohp=0.1,
-    )
-
-
-@pytest.fixture
-def analyse_bati03_differentcutoff():
-    return Analysis.from_files(
-        structure_path=TestDir / "test_data/BaTiO3/CONTCAR.gz",
-        coxxcar_path=TestDir / "test_data/BaTiO3/COHPCAR.lobster.gz",
-        icoxxlist_path=TestDir / "test_data/BaTiO3/ICOHPLIST.lobster.gz",
-        charge_path=TestDir / "test_data/BaTiO3/CHARGE.lobster.gz",
-        which_bonds="cation-anion",
-        cutoff_icohp=0.001,
     )
 
 
@@ -219,19 +194,6 @@ def analyse_nacl_all():
 
 
 @pytest.fixture
-def analyse_nacl_madelung_all():
-    return Analysis.from_files(
-        structure_path=TestDir / "test_data/NaCl/CONTCAR.gz",
-        coxxcar_path=TestDir / "test_data/NaCl/COHPCAR.lobster.gz",
-        icoxxlist_path=TestDir / "test_data/NaCl/ICOHPLIST.lobster.gz",
-        charge_path=TestDir / "test_data/NaCl/CHARGE.lobster.gz",
-        madelung_path=TestDir / "test_data/NaCl/MadelungEnergies.lobster.gz",
-        which_bonds="all",
-        cutoff_icohp=0.1,
-    )
-
-
-@pytest.fixture
 def analyse_nasi_madelung_all():
     return Analysis.from_files(
         structure_path=TestDir / "test_data/NaSi/CONTCAR.gz",
@@ -241,18 +203,6 @@ def analyse_nasi_madelung_all():
         madelung_path=TestDir / "test_data/NaSi/MadelungEnergies.lobster.gz",
         which_bonds="all",
         cutoff_icohp=0.1,
-    )
-
-
-@pytest.fixture
-def analyse_batao2n1_cutoff():
-    return Analysis.from_files(
-        structure_path=TestDir / "test_data/BaTaO2N1/CONTCAR.gz",
-        coxxcar_path=TestDir / "test_data/BaTaO2N1/COHPCAR.lobster.gz",
-        icoxxlist_path=TestDir / "test_data/BaTaO2N1/ICOHPLIST.lobster.gz",
-        charge_path=TestDir / "test_data/BaTaO2N1/CHARGE.lobster.gz",
-        which_bonds="all",
-        cutoff_icohp=0.001,
     )
 
 
@@ -405,23 +355,8 @@ def describe_nacl(analyse_nacl):
 
 
 @pytest.fixture
-def describe_nacl_valences(analyse_nacl_valences):
-    return Description(analyse_nacl_valences)
-
-
-@pytest.fixture
-def describe_nacl_distorted(analyse_nacl_distorted):
-    return Description(analyse_nacl_distorted)
-
-
-@pytest.fixture
 def describe_nacl_all(analyse_nacl_all):
     return Description(analyse_nacl_all)
-
-
-@pytest.fixture
-def describe_nacl_madelung_all(analyse_nacl_madelung_all):
-    return Description(analyse_nacl_madelung_all)
 
 
 @pytest.fixture
@@ -449,11 +384,6 @@ def describe_nasbf6_anbd(analyse_nasbf6_anbd):
     return Description(analyse_nasbf6_anbd)
 
 
-@pytest.fixture
-def describe_batao2n1():
-    return Description(analyse_batao2n1)
-
-
 # tests for key error issues
 @pytest.fixture
 def describe_k3sb(analyse_k3sb):
@@ -463,19 +393,6 @@ def describe_k3sb(analyse_k3sb):
 @pytest.fixture
 def describe_k3sb_all(analyse_k3sb_all):
     return Description(analyse_k3sb_all)
-
-
-@pytest.fixture
-def describe_batio3():
-    analyse_batio3 = Analysis.from_files(
-        structure_path=TestDir / "test_data/BaTiO3/CONTCAR.gz",
-        coxxcar_path=TestDir / "test_data/BaTiO3/COHPCAR.lobster.gz",
-        icoxxlist_path=TestDir / "test_data/BaTiO3/ICOHPLIST.lobster.gz",
-        charge_path=TestDir / "test_data/BaTiO3/CHARGE.lobster.gz",
-        which_bonds="cation-anion",
-        cutoff_icohp=0.1,
-    )
-    return Description(analyse_batio3)
 
 
 @pytest.fixture
@@ -733,11 +650,6 @@ def lobsterpy_plot_data():
 @pytest.fixture
 def icohplist_nacl():
     return Icohplist(filename=TestDir / "test_data/NaCl_comp_range/ICOHPLIST.lobster.gz")
-
-
-@pytest.fixture
-def icohplist_aln_v51():
-    return Icohplist(filename=TestDir / "test_data/AlN_v51/ICOHPLIST.lobster.gz")
 
 
 @pytest.fixture
