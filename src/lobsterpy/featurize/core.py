@@ -664,8 +664,8 @@ class FeaturizeCOXX:
         if not self.icoxxlist.are_cobis and not self.icoxxlist.are_coops:
             bonding_indices = coxx_bf <= tol
             antibonding_indices = coxx_bf >= tol
-            bnd = abs(trapezoid(en_bf[bonding_indices], coxx_bf[bonding_indices]))
-            antibnd = abs(trapezoid(en_bf[antibonding_indices], coxx_bf[antibonding_indices]))
+            bnd = abs(trapezoid(coxx_bf[bonding_indices], en_bf[bonding_indices]))
+            antibnd = abs(trapezoid(coxx_bf[antibonding_indices], en_bf[antibonding_indices]))
             per_bnd = (bnd / (bnd + antibnd)) * 100
             per_antibnd = (antibnd / (bnd + antibnd)) * 100
 
