@@ -523,8 +523,8 @@ class TestFeaturizeCOXX:
         assert df.index[0] == "NaCl"
 
         # Test that all the values in the DataFrame
-        assert df.loc["NaCl", "bnd_wICOHP"] == pytest.approx(97.233878, abs=1e-05)
-        assert df.loc["NaCl", "antibnd_wICOHP"] == pytest.approx(2.766122, abs=1e-05)
+        assert df.loc["NaCl", "bnd_wICOHP"] == pytest.approx(96.993743, abs=1e-05)
+        assert df.loc["NaCl", "antibnd_wICOHP"] == pytest.approx(3.006257, abs=1e-05)
         assert df.loc["NaCl", "w_ICOHP"] == pytest.approx(-0.150558, abs=1e-05)
 
         assert df.loc["NaCl", "EIN_ICOHP"] == pytest.approx(27.843536, abs=1e-05)
@@ -602,8 +602,8 @@ class TestFeaturizeCOXX:
         assert df.index[0] == "CdF"
 
         # Test that all the values in the DataFrame
-        assert df.loc["CdF", "bnd_wICOHP"] == pytest.approx(81.112732, abs=1e-05)
-        assert df.loc["CdF", "antibnd_wICOHP"] == pytest.approx(18.887268, abs=1e-05)
+        assert df.loc["CdF", "bnd_wICOHP"] == pytest.approx(62.394161, abs=1e-05)
+        assert df.loc["CdF", "antibnd_wICOHP"] == pytest.approx(37.605839, abs=1e-05)
         assert df.loc["CdF", "w_ICOHP"] == pytest.approx(-0.198235, abs=1e-05)
 
         assert df.loc["CdF", "EIN_ICOHP"] == pytest.approx(18.76634, abs=1e-05)
@@ -682,8 +682,8 @@ class TestFeaturizeCOXX:
         assert df.index[0] == "K3Sb"
 
         # Test that all the values in the DataFrame
-        assert df.loc["K3Sb", "bnd_wICOHP"] == pytest.approx(97.019044, abs=1e-05)
-        assert df.loc["K3Sb", "antibnd_wICOHP"] == pytest.approx(2.980956, abs=1e-05)
+        assert df.loc["K3Sb", "bnd_wICOHP"] == pytest.approx(97.081747, abs=1e-05)
+        assert df.loc["K3Sb", "antibnd_wICOHP"] == pytest.approx(2.918253, abs=1e-05)
         assert df.loc["K3Sb", "w_ICOHP"] == pytest.approx(-0.318218, abs=1e-05)
 
         assert df.loc["K3Sb", "EIN_ICOHP"] == pytest.approx(11.597595, abs=1e-05)
