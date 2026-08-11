@@ -1112,7 +1112,7 @@ def run(args):
         for bwdf_dict in plot_data:
             pair = next(iter(bwdf_dict.keys()))
             bwdf_plotter.add_bwdf(bwdf=bwdf_dict, label=label)
-            plot = bwdf_plotter.get_plot(sigma=args.sigma, xlim=args.xlim, ylim=args.ylim, plot_negative=args.plotneg)
+            plot = bwdf_plotter.get_plot(sigma=sigma, xlim=args.xlim, ylim=args.ylim, plot_negative=args.plotneg)
             title = f"{args.title} : {pair}" if args.title else ""
             plot.title(title)
 
@@ -1335,7 +1335,7 @@ def run(args):
 
         lobs_dos = Doscar(doscar=args.doscar, structure_file=args.structure).completedos
 
-        dos_plotter = PlainDosPlotter(summed=args.summedspins, sigma=args.sigma)
+        dos_plotter = PlainDosPlotter(summed=args.summedspins, sigma=sigma)
         if args.addtotal:
             dos_plotter.add_dos(dos=lobs_dos, label="Total DOS")
         if args.spddos:
