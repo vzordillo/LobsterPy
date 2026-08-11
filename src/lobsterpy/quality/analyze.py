@@ -215,8 +215,8 @@ class LobsterCalcQuality:
         lob = self.lobsterout
         return {
             "charge_spilling": {
-                "abs_charge_spilling": round(sum(lob.charge_spilling) / 2 * 100, 4),
-                "abs_total_spilling": round(sum(lob.total_spilling) / 2 * 100, 4),
+                "abs_charge_spilling": round(sum(lob.charge_spilling) / len(lob.charge_spilling) * 100, 4),
+                "abs_total_spilling": round(sum(lob.total_spilling) / len(lob.total_spilling) * 100, 4),
             }
         }
 
