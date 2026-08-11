@@ -143,6 +143,7 @@ class TestDescribe:
 
     def test_write_description(
         self,
+        capsys,
         describe_nacl,
         describe_nasi_madelung_all,
         describe_nasbf6,
@@ -150,12 +151,18 @@ class TestDescribe:
         describe_cdf_anbd,
         describe_nacl_nan,
     ):
-        describe_nacl.write_description()
-        describe_nasi_madelung_all.write_description()
-        describe_nasbf6.write_description()
-        describe_nasbf6_anbd.write_description()
-        describe_cdf_anbd.write_description()
-        describe_nacl_nan.write_description()
+        for desc in [
+            describe_nacl,
+            describe_nasi_madelung_all,
+            describe_nasbf6,
+            describe_nasbf6_anbd,
+            describe_cdf_anbd,
+            describe_nacl_nan,
+        ]:
+            desc.write_description()
+            captured = capsys.readouterr()
+            for line in desc.text:
+                assert line in captured.out
 
     def test_text(
         self,
