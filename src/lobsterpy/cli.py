@@ -651,7 +651,7 @@ def get_parser() -> argparse.ArgumentParser:
         dest="erange",
         nargs=2,
         default=[-5, 0],
-        type=int,
+        type=float,
         help="Energy range for DOS comparisons",
     )
     calc_quality_args_group.add_argument(
