@@ -1454,7 +1454,7 @@ class FeaturizeIcoxxlist:
             "input_icoxx_list": input_icoxx_list,
             "mapped_icoxx_data": mapped_icoxx_data,
             "missing_interactions": missing_interactions,
-            "wasserstein_dist_to_rdf": wasserstein_distance(rdf_hist, icoxx_hist),
+            "wasserstein_dist_to_rdf": wasserstein_distance(rdf_dist, icoxx_dist),
         }
 
     def calc_bwdf(self) -> dict:
