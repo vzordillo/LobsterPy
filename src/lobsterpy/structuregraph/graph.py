@@ -156,10 +156,10 @@ class LobsterGraph:
         cba = analyze.condensed_bonding_analysis
 
         # Iterate over sites in the dictionary
-        for cba_data in cba["sites"].values():
-            for _, node_data in lobster_env.graph.nodes.data():
-                # Check if ions are same and add its corresponding environment in node properties
-                if cba_data["ion"] == node_data["specie"]:
+        equiv_sites = analyze.list_equivalent_sites
+        for site_idx, cba_data in cba["sites"].items():
+            for node_idx, node_data in lobster_env.graph.nodes.data():
+                if equiv_sites[node_idx] == equiv_sites[site_idx]:
                     node_data["properties"].update({"env": cba_data["env"]})
 
         for edge_prop in lobster_env.graph.edges.data():  # Iterate over structure graph edges
