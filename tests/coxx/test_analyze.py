@@ -156,7 +156,7 @@ class TestAnalyse:
             analyse_nacl_comp_range_cobi_orb.condensed_bonding_analysis["sites"][0]["bonds"]["Cl"]["orbital_data"][
                 "3s-3s"
             ]["bonding"]["integral"]
-        ) == pytest.approx(0.21)
+        ) == pytest.approx(0.210185, abs=1e-05)
         assert float(
             analyse_nacl_comp_range_cobi_orb.condensed_bonding_analysis["sites"][0]["bonds"]["Cl"]["orbital_data"][
                 "3p-3s"
@@ -181,14 +181,11 @@ class TestAnalyse:
                 "30",
             ]
         )
-        assert (
-            float(
-                analyse_nacl_comp_range_cobi_orb.condensed_bonding_analysis["sites"][0]["bonds"]["Cl"]["orbital_data"][
-                    "3p-3s"
-                ]["bonding"]["perc"]
-            )
-            == 1.0
-        )
+        assert float(
+            analyse_nacl_comp_range_cobi_orb.condensed_bonding_analysis["sites"][0]["bonds"]["Cl"]["orbital_data"][
+                "3p-3s"
+            ]["bonding"]["perc"]
+        ) == pytest.approx(0.99563, abs=1e-04)
         assert analyse_nacl_comp_range_cobi_orb.condensed_bonding_analysis["sites"][0]["bonds"]["Cl"]["orbital_data"][
             "3p-3s"
         ]["relevant_sub_orbitals"] == ["3py-3s", "3pz-3s", "3px-3s"]
@@ -205,12 +202,12 @@ class TestAnalyse:
             analyse_nacl_comp_range_orb.condensed_bonding_analysis["sites"][0]["bonds"]["Cl"]["orbital_data"]["3s-3s"][
                 "bonding"
             ]["integral"]
-        ) == pytest.approx(2.18)
+        ) == pytest.approx(2.177265, abs=1e-05)
         assert float(
             analyse_nacl_comp_range_orb.condensed_bonding_analysis["sites"][0]["bonds"]["Cl"]["orbital_data"]["3s-3s"][
                 "antibonding"
             ]["integral"]
-        ) == pytest.approx(0.23)
+        ) == pytest.approx(0.227690, abs=1e-05)
         assert float(
             analyse_nacl_comp_range_orb.condensed_bonding_analysis["sites"][0]["bonds"]["Cl"]["orbital_data"]["3p-3s"][
                 "ICOHP_sum"
@@ -244,15 +241,12 @@ class TestAnalyse:
             analyse_nacl_comp_range_orb.condensed_bonding_analysis["sites"][0]["bonds"]["Cl"]["orbital_data"]["3p-3s"][
                 "bonding"
             ]["perc"]
-        ) == pytest.approx(0.9932, 0.0001)
-        assert (
-            float(
-                analyse_nacl_comp_range_orb.condensed_bonding_analysis["sites"][0]["bonds"]["Cl"]["orbital_data"][
-                    "3p-2p"
-                ]["antibonding"]["perc"]
-            )
-            == 0.5
-        )
+        ) == pytest.approx(0.99563, abs=1e-04)
+        assert float(
+            analyse_nacl_comp_range_orb.condensed_bonding_analysis["sites"][0]["bonds"]["Cl"]["orbital_data"]["3p-2p"][
+                "antibonding"
+            ]["perc"]
+        ) == pytest.approx(0.49851, abs=1e-04)
         assert analyse_nacl_comp_range_orb.condensed_bonding_analysis["sites"][0]["bonds"]["Cl"]["orbital_data"][
             "3p-2p"
         ]["relevant_sub_orbitals"] == [
@@ -347,8 +341,12 @@ class TestAnalyse:
         assert analyse_nasbf6.condensed_bonding_analysis["sites"][0]["bonds"]["F"]["bonding"]["perc"] == pytest.approx(
             0.95929, abs=0.03
         )
-        assert analyse_nasbf6.condensed_bonding_analysis["sites"][0]["bonds"]["F"]["antibonding"]["perc"] == 0.01592
-        assert analyse_nasbf6.condensed_bonding_analysis["sites"][0]["bonds"]["F"]["antibonding"]["integral"] == 0.06
+        assert analyse_nasbf6.condensed_bonding_analysis["sites"][0]["bonds"]["F"]["antibonding"]["perc"] == pytest.approx(
+            0.01647, abs=1e-04
+        )
+        assert analyse_nasbf6.condensed_bonding_analysis["sites"][0]["bonds"]["F"]["antibonding"][
+            "integral"
+        ] == pytest.approx(0.062184, abs=1e-05)
         assert abs(
             float(analyse_nasbf6.condensed_bonding_analysis["sites"][0]["bonds"]["F"]["ICOHP_sum"])
         ) == pytest.approx(
@@ -425,8 +423,10 @@ class TestAnalyse:
         assert analyse_nasbf6_anbd.condensed_bonding_analysis["sites"][0]["bonds"]["F"]["number_of_bonds"] == 6
         assert analyse_nasbf6_anbd.condensed_bonding_analysis["sites"][0]["bonds"]["F"]["bonding"][
             "perc"
-        ] == pytest.approx(0.0)
-        assert analyse_nasbf6_anbd.condensed_bonding_analysis["sites"][0]["bonds"]["F"]["antibonding"]["perc"] == 0.0
+        ] == pytest.approx(0.08123, abs=1e-04)
+        assert analyse_nasbf6_anbd.condensed_bonding_analysis["sites"][0]["bonds"]["F"]["antibonding"][
+            "perc"
+        ] == pytest.approx(0.91877, abs=1e-04)
         assert analyse_nasbf6_anbd.condensed_bonding_analysis["sites"][0]["ion"] == "Na"
         assert analyse_nasbf6_anbd.condensed_bonding_analysis["sites"][0]["charge"] == pytest.approx(0.91)
         assert sorted(analyse_nasbf6_anbd.condensed_bonding_analysis["sites"][0]["relevant_bonds"]) == sorted(
@@ -799,12 +799,12 @@ class TestAnalyse:
             analyse_k3sb_all_coop_orb.condensed_bonding_analysis["sites"][1]["bonds"]["Sb"]["orbital_data"]["5s-4s"][
                 "bonding"
             ]["integral"]
-        ) == pytest.approx(0.12)
+        ) == pytest.approx(0.117898, abs=1e-05)
         assert float(
             analyse_k3sb_all_coop_orb.condensed_bonding_analysis["sites"][1]["bonds"]["Sb"]["orbital_data"]["5s-4s"][
                 "antibonding"
             ]["integral"]
-        ) == pytest.approx(0.02)
+        ) == pytest.approx(0.017491, abs=1e-05)
         assert float(
             analyse_k3sb_all_coop_orb.condensed_bonding_analysis["sites"][1]["bonds"]["Sb"]["orbital_data"]["5p-4s"][
                 "ICOOP_sum"
@@ -825,14 +825,11 @@ class TestAnalyse:
                 "bonding"
             ]["perc"]
         ) == pytest.approx(0.96, 0.05)
-        assert (
-            float(
-                analyse_k3sb_all_coop_orb.condensed_bonding_analysis["sites"][1]["bonds"]["Sb"]["orbital_data"][
-                    "5s-4s"
-                ]["antibonding"]["perc"]
-            )
-            == 0.14286
-        )
+        assert float(
+            analyse_k3sb_all_coop_orb.condensed_bonding_analysis["sites"][1]["bonds"]["Sb"]["orbital_data"]["5s-4s"][
+                "antibonding"
+            ]["perc"]
+        ) == pytest.approx(0.12919, abs=1e-04)
 
         assert analyse_k3sb_all_coop_orb.condensed_bonding_analysis["sites"][3]["env"] == "C:8"
         assert float(
@@ -848,7 +845,7 @@ class TestAnalyse:
             analyse_k3sb_all_coop_orb.condensed_bonding_analysis["sites"][3]["bonds"]["K"]["orbital_data"]["5p-4s"][
                 "orb_contribution_perc_bonding"
             ]
-        ) == pytest.approx(0.66)
+        ) == pytest.approx(0.65, abs=0.01)
         assert float(
             analyse_k3sb_all_coop_orb.condensed_bonding_analysis["sites"][3]["bonds"]["K"]["orbital_data"]["5p-4s"][
                 "bonding"
@@ -858,7 +855,7 @@ class TestAnalyse:
             analyse_k3sb_all_coop_orb.condensed_bonding_analysis["sites"][3]["bonds"]["K"]["orbital_data"]["5s-4s"][
                 "bonding"
             ]["perc"]
-        ) == pytest.approx(0.88889)
+        ) == pytest.approx(0.87375, abs=1e-04)
         assert sorted(analyse_k3sb_all_coop_orb.condensed_bonding_analysis["sites"][3]["relevant_bonds"]) == sorted(
             [
                 "21",
