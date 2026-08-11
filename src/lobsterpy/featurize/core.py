@@ -1479,12 +1479,9 @@ class FeaturizeIcoxxlist:
         # Extract unique atomic species and create possible combinations
         species_combinations = [sorted(item) for item in combinations_with_replacement(self.structure.symbol_set, 2)]
 
-        # Calculate number of bins
-        n_bins = int(np.ceil(((self.max_length + self.bin_width) - self.min_length) / self.bin_width))
-
         # Get bin edges and centers
-        bin_edges = np.round(np.linspace(self.min_length, self.max_length, n_bins), 5)
-        bin_centers = bin_edges[:-1] + self.bin_width / 2
+        bin_edges = np.round(np.arange(self.min_length, self.max_length + self.bin_width, self.bin_width), 5)
+        bin_centers = (bin_edges[:-1] + bin_edges[1:]) / 2
 
         # Initialize dictionary for storing binned data by atom pair
         bwdf_atom_pair = {
@@ -1582,12 +1579,9 @@ class FeaturizeIcoxxlist:
         # Get all neighbors data in a single list
         icoxx_neighbors_data = self.get_icoxx_neighbors_data(site_index=site_index)
 
-        # Calculate number of bins
-        n_bins = int(np.ceil(((self.max_length + self.bin_width) - self.min_length) / self.bin_width))
-
         # Get bin edges and centers
-        bin_edges = np.round(np.linspace(self.min_length, self.max_length, n_bins), 5)
-        bin_centers = bin_edges[:-1] + self.bin_width / 2
+        bin_edges = np.round(np.arange(self.min_length, self.max_length + self.bin_width, self.bin_width), 5)
+        bin_centers = (bin_edges[:-1] + bin_edges[1:]) / 2
 
         # Initialize dictionary for storing binned data by atom pair
         site_bwdf = {
@@ -1640,12 +1634,9 @@ class FeaturizeIcoxxlist:
         # Complete data
         complete_data = [(sorted([atom1, atom2]), bond_length, trans, icoxx)]
 
-        # Calculate number of bins
-        n_bins = int(np.ceil(((self.max_length + self.bin_width) - self.min_length) / self.bin_width))
-
         # Get bin edges and centers
-        bin_edges = np.round(np.linspace(self.min_length, self.max_length, n_bins), 5)
-        bin_centers = bin_edges[:-1] + self.bin_width / 2
+        bin_edges = np.round(np.arange(self.min_length, self.max_length + self.bin_width, self.bin_width), 5)
+        bin_centers = (bin_edges[:-1] + bin_edges[1:]) / 2
 
         # Initialize dictionary for storing binned data by atom pair
         label_bwdf = {
